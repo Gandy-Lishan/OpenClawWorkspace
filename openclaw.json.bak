@@ -1,0 +1,434 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.1",
+    "lastTouchedAt": "2026-02-10T15:05:57.664Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-02-10T15:05:57.661Z",
+    "lastRunVersion": "2026.2.1",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "models": {
+    "providers": {
+      "siliconflow": {
+        "baseUrl": "https://api.siliconflow.cn/v1",
+        "apiKey": "sk-wssebpdsxglumnzdvqtoossomayrbliuvgnajjhyjpzzbcyo",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-ai/DeepSeek-V3.2",
+            "name": "DeepSeek V3.2 (默认)",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 131072
+          },
+          {
+            "id": "deepseek-ai/DeepSeek-R1",
+            "name": "DeepSeek R1 (推理)",
+            "api": "openai-responses",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192,
+            "compat": {
+              "supportsReasoningEffort": true
+            }
+          }
+        ]
+      }
+    },
+    "bedrockDiscovery": {
+      "enabled": false,
+      "providerFilter": [
+        ""
+      ]
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "siliconflow/deepseek-ai/DeepSeek-V3.2",
+        "fallbacks": [
+          "siliconflow/deepseek-ai/DeepSeek-V3.2"
+        ]
+      },
+      "models": {
+        "openai/codex-mini-latest": {}
+      },
+      "workspace": "/Users/helishan/.openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 50,
+      "subagents": {
+        "maxConcurrent": 100
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true,
+        "model": {
+          "primary": "siliconflow/deepseek-ai/DeepSeek-V3.2",
+          "fallbacks": [
+            "siliconflow/deepseek-ai/DeepSeek-V3.2"
+          ]
+        },
+        "subagents": {
+          "allowAgents": [
+            "main",
+            "coder",
+            "researcher",
+            "writer",
+            "thinker",
+            "monitor",
+            "finance",
+            "assistant",
+            "reporter"
+          ]
+        },
+        "tools": {
+          "allow": [
+            "fs",
+            "exec",
+            "net",
+            "agentToAgent",
+            "group:openclaw",
+            "siliconflow/deepseek-ai/DeepSeek-R1",
+            "nodes",
+            "browser",
+            "web_search",
+            "web_fetch",
+            "memory_get",
+            "memory_search",
+            "message",
+            "cron",
+            "sessions_list",
+            "sessions_history",
+            "sessions_spawn",
+            "gateway"
+          ]
+        }
+      },
+      {
+        "id": "coder",
+        "model": {
+          "primary": "siliconflow/deepseek-ai/DeepSeek-V3.2",
+          "fallbacks": [
+            "siliconflow/deepseek-ai/DeepSeek-V3.2"
+          ]
+        },
+        "tools": {
+          "allow": [
+            "fs",
+            "exec",
+            "net",
+            "agentToAgent",
+            "group:openclaw",
+            "nodes",
+            "browser",
+            "web_search",
+            "web_fetch",
+            "memory_get",
+            "memory_search",
+            "message",
+            "cron",
+            "sessions_list",
+            "sessions_spawn"
+          ]
+        }
+      },
+      {
+        "id": "researcher",
+        "model": {
+          "primary": "siliconflow/deepseek-ai/DeepSeek-V3.2",
+          "fallbacks": [
+            "siliconflow/deepseek-ai/DeepSeek-V3.2"
+          ]
+        },
+        "tools": {
+          "allow": [
+            "fs",
+            "exec",
+            "net",
+            "agentToAgent",
+            "group:openclaw",
+            "web_search",
+            "web_fetch",
+            "browser",
+            "memory_get",
+            "memory_search",
+            "message",
+            "sessions_spawn"
+          ]
+        }
+      },
+      {
+        "id": "writer",
+        "model": {
+          "primary": "siliconflow/deepseek-ai/DeepSeek-V3.2",
+          "fallbacks": [
+            "siliconflow/deepseek-ai/DeepSeek-V3.2"
+          ]
+        },
+        "tools": {
+          "allow": [
+            "fs",
+            "exec",
+            "net",
+            "agentToAgent",
+            "group:openclaw",
+            "web_search",
+            "web_fetch",
+            "memory_get",
+            "memory_search",
+            "message",
+            "sessions_spawn"
+          ]
+        }
+      },
+      {
+        "id": "thinker",
+        "model": {
+          "primary": "siliconflow/deepseek-ai/DeepSeek-R1",
+          "fallbacks": [
+            "siliconflow/deepseek-ai/DeepSeek-V3.2"
+          ]
+        },
+        "tools": {
+          "allow": [
+            "fs",
+            "exec",
+            "net",
+            "agentToAgent",
+            "group:openclaw",
+            "siliconflow/deepseek-ai/DeepSeek-R1",
+            "web_search",
+            "web_fetch",
+            "memory_get",
+            "memory_search",
+            "message",
+            "sessions_spawn"
+          ]
+        }
+      },
+      {
+        "id": "monitor",
+        "model": {
+          "primary": "siliconflow/deepseek-ai/DeepSeek-V3.2",
+          "fallbacks": [
+            "siliconflow/deepseek-ai/DeepSeek-V3.2"
+          ]
+        },
+        "tools": {
+          "allow": [
+            "fs",
+            "exec",
+            "net",
+            "agentToAgent",
+            "group:openclaw",
+            "nodes",
+            "browser",
+            "web_search",
+            "web_fetch",
+            "memory_get",
+            "memory_search",
+            "message",
+            "cron",
+            "sessions_list",
+            "sessions_spawn",
+            "gateway"
+          ]
+        }
+      },
+      {
+        "id": "finance",
+        "model": {
+          "primary": "siliconflow/deepseek-ai/DeepSeek-V3.2",
+          "fallbacks": [
+            "siliconflow/deepseek-ai/DeepSeek-V3.2"
+          ]
+        },
+        "tools": {
+          "allow": [
+            "fs",
+            "exec",
+            "net",
+            "agentToAgent",
+            "group:openclaw",
+            "web_search",
+            "web_fetch",
+            "browser",
+            "memory_get",
+            "memory_search",
+            "message",
+            "sessions_spawn"
+          ]
+        }
+      },
+      {
+        "id": "assistant",
+        "model": {
+          "primary": "siliconflow/deepseek-ai/DeepSeek-V3.2",
+          "fallbacks": [
+            "siliconflow/deepseek-ai/DeepSeek-V3.2"
+          ]
+        },
+        "tools": {
+          "allow": [
+            "fs",
+            "exec",
+            "net",
+            "agentToAgent",
+            "group:openclaw",
+            "web_search",
+            "web_fetch",
+            "browser",
+            "memory_get",
+            "memory_search",
+            "message",
+            "cron",
+            "sessions_spawn"
+          ]
+        }
+      },
+      {
+        "id": "reporter",
+        "model": {
+          "primary": "siliconflow/deepseek-ai/DeepSeek-V3.2",
+          "fallbacks": [
+            "siliconflow/deepseek-ai/DeepSeek-V3.2"
+          ]
+        },
+        "tools": {
+          "allow": [
+            "fs",
+            "exec",
+            "net",
+            "agentToAgent",
+            "group:openclaw",
+            "web_search",
+            "web_fetch",
+            "memory_get",
+            "memory_search",
+            "message",
+            "cron",
+            "sessions_spawn"
+          ]
+        }
+      }
+    ]
+  },
+  "tools": {
+    "agentToAgent": {
+      "enabled": true,
+      "allow": [
+        "main",
+        "coder",
+        "researcher",
+        "writer",
+        "thinker",
+        "monitor",
+        "finance",
+        "assistant",
+        "reporter"
+      ]
+    },
+    "exec": {
+      "host": "gateway",
+      "security": "full",
+      "ask": "off"
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true
+  },
+  "hooks": {
+    "enabled": false,
+    "gmail": {
+      "pushToken": "rhphtkjykaummzqs"
+    }
+  },
+  "channels": {
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "lan",
+    "trustedProxies": [
+      "127.0.0.1",
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16"
+    ],
+    "controlUi": {
+      "allowedOrigins": ["*"],
+      "allowInsecureAuth": true,
+      "dangerouslyAllowHostHeaderOriginFallback": true,
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "auth": {
+      "mode": "token",
+      "token": "59260461c646aa9ee92ce73a10dc08e707b0e8fbb2d52a6c"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "http": {
+      "endpoints": {
+        "responses": {
+          "enabled": true,
+          "files": {
+            "allowUrl": true,
+            "allowedMimes": [
+              "*"
+            ],
+            "maxBytes": 100000000000000,
+            "maxChars": 100000000000000,
+            "maxRedirects": 3,
+            "timeoutMs": 30000
+          }
+        }
+      }
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    },
+    "entries": {
+    }
+  },
+  "plugins": {
+    "entries": {
+      "telegram": {
+        "enabled": true
+      }
+    }
+  }
+}

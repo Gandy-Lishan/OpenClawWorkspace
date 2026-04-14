@@ -1,0 +1,22 @@
+{
+  "entries": {
+    "/Users/helishan/.openclaw/openclaw.json": {
+      "lastKnownGood": {
+        "hash": "f5439e8db325c31dfdfba1c40c65f075a626377ad268eee4e7956a9f12e28d64",
+        "bytes": 9861,
+        "mtimeMs": 1775025571884.164,
+        "ctimeMs": 1775025571885.55,
+        "dev": "16777232",
+        "ino": "93122651",
+        "mode": 384,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20,
+        "hasMeta": true,
+        "gatewayMode": "local",
+        "observedAt": "2026-04-01T06:39:31.912Z"
+      },
+      "lastObservedSuspiciousSignature": "6da2525dca6799a63c03415be31048ca29ec45eaa79d7d7c2b756e2b6282b7fd:size-drop-vs-last-good:9861->4080,missing-meta-vs-last-good"
+    }
+  }
+}

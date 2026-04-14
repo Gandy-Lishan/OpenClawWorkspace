@@ -1,0 +1,74 @@
+{
+  "315aa1a9a9012081d1ae99ee374c8c5fa40e4a26b808007eb94adf62e5d22999": {
+    "deviceId": "315aa1a9a9012081d1ae99ee374c8c5fa40e4a26b808007eb94adf62e5d22999",
+    "publicKey": "ijci5Kur0KXs7QV6rxIcuv-GeBDL4gxQJhvYZxOWxPc",
+    "platform": "MacIntel",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "IbsR-pIdHsJ3yg4Bg1sT6RlzPVtk5opNvWIJ6FSZaXA",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "createdAtMs": 1775027049932,
+        "lastUsedAtMs": 1776145576781
+      }
+    },
+    "createdAtMs": 1775027049932,
+    "approvedAtMs": 1775027049932
+  },
+  "0f66683ecd1df29934a47727430dd950e854bce5a49988d95321b37d955b8504": {
+    "deviceId": "0f66683ecd1df29934a47727430dd950e854bce5a49988d95321b37d955b8504",
+    "publicKey": "8cwJ7Df-oVwxGk9FJWbtdARV2XD1ouBpDiRZYTiNkf4",
+    "displayName": "agent",
+    "platform": "darwin",
+    "clientId": "gateway-client",
+    "clientMode": "backend",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.approvals"
+    ],
+    "approvedScopes": [
+      "operator.approvals"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "jyzQG4ENTg8OOnyK-pMoT49C2RlcyfZnTpk-372EjXs",
+        "role": "operator",
+        "scopes": [
+          "operator.approvals"
+        ],
+        "createdAtMs": 1775027225963
+      }
+    },
+    "createdAtMs": 1775027225963,
+    "approvedAtMs": 1775027225963
+  }
+}

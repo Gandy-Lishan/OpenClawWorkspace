@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "socket": {
+    "path": "/Users/helishan/.openclaw/exec-approvals.sock",
+    "token": "uPI0_YabOLMP3HYT54a-DVSequLyMhmi"
+  },
+  "defaults": {},
+  "agents": {
+    "main": {
+      "allowlist": [
+        {
+          "id": "465adb24-9b91-4516-b8f6-38b59dc827b5",
+          "pattern": "=command:fd473ccd2139dc6b",
+          "source": "allow-always",
+          "lastUsedAt": 1775101950656
+        },
+        {
+          "id": "60e2c665-4b65-41cb-825e-ce38fbf5ca11",
+          "pattern": "=command:f2eea33c55bbc57d",
+          "source": "allow-always",
+          "lastUsedAt": 1775186925229
+        },
+        {
+          "id": "58f04d99-5bd0-4b6e-b58f-6e19ae82df8d",
+          "pattern": "=command:19778cf2f4bf6afb",
+          "source": "allow-always",
+          "lastUsedAt": 1775186926440
+        }
+      ]
+    }
+  }
+}
